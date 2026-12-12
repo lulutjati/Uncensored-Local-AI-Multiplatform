@@ -8,10 +8,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
+      - name: Install Flutter
+        shell: pwsh
+        run: |
+          git clone --depth 1 -b stable https://github.com/flutter/flutter.git C:\flutter
+          echo "C:\flutter\bin" >> $env:GITHUB_PATH
       - run: flutter config --enable-windows-desktop
       - run: flutter pub get
       - run: flutter build windows --release
